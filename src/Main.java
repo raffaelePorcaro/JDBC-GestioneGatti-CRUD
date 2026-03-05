@@ -8,19 +8,18 @@ import java.sql.Statement;
 public class Main {
 
 	public static void main(String[] args) {
-		
 	
+	/*	
 	aggiungiGatto(101, "Micio", 3, "Nero");
 	aggiungiGatto(102, "Pallino", 5, "Bianco");
 	aggiungiGatto(103, "Zampa", 2, "Tigrato");
 	aggiungiGatto(104, "Fuffi", 4, "Grigio");
-	aggiungiGatto(105, "Luna", 1, "Marrone");
-
-	stampaGatti();
+	aggiungiGatto(105, "Luna", 1, "Marrone");*/
 	
 	//aggiornaByName(102, "Pippo");
 	//cancellaGatto(101);
 	//cancellaAll();
+	stampaGatti();
 	
 	}
 	
@@ -84,6 +83,7 @@ public static void stampaGatti() {
 		Connection conn = null;
 		Statement stmt = null;
 		ResultSet rs = null;
+		
 		String url = "jdbc:mysql://localhost:3306/gatti"; 
 		String username = "root"; 
 		String password = "root"; 
@@ -92,13 +92,10 @@ public static void stampaGatti() {
 	try {
 		// caricamento del driver relativo a mysql
 		Class.forName("com.mysql.cj.jdbc.Driver");
-
 		// creare la connessione con il metodo getConnection()
 		conn = DriverManager.getConnection(url, username, password);
-
 		// creare lo statement, prepara l'invio delle query SQL
 		stmt = conn.createStatement();
-
 		String query = "SELECT * FROM gatto";
 		rs = stmt.executeQuery(query);
 	
@@ -147,7 +144,6 @@ public static void stampaGatti() {
 	}
 
 public static void cancellaGatto(int microchip) {
-	
 	Connection conn = null;
 	PreparedStatement stmt = null;
 	
@@ -158,7 +154,6 @@ public static void cancellaGatto(int microchip) {
 	try {
 		// caricamento del driver relativo a mysql
 		Class.forName("com.mysql.cj.jdbc.Driver");
-
 		// creare la connessione con il metodo getConnection()
 		conn = DriverManager.getConnection(url, username, password);
 
@@ -187,7 +182,6 @@ public static void cancellaGatto(int microchip) {
 				System.out.println("Eccezione durante la chiusura dello statement");
 			}
 		}
-
 		if (conn != null) {
 			try {
 				conn.close();
@@ -200,8 +194,6 @@ public static void cancellaGatto(int microchip) {
 
 		}
 	}
-
-
 
 public static void cancellaAll() {
 	Connection conn = null;
